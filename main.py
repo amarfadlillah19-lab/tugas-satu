@@ -9,6 +9,8 @@ player = pygame.Rect(80, 244, 40, 56)
 kecepatan_y = 0
 gravitasi = 1800
 tanah_y = 300
+obstacle = pygame.Rect(820, 272, 36, 28)
+kecepatan_obstacle = 320
 
 jalan = True
 while jalan:
@@ -26,9 +28,14 @@ while jalan:
         player.bottom = tanah_y
         kecepatan_y = 0
 
+    obstacle.x -= kecepatan_obstacle * dt
+    if obstacle.right < 0:
+        obstacle.x = 820
+
     layar.fill((135, 206, 235))
     pygame.draw.rect(layar, (90, 160, 90), (0, tanah_y, 800, 100))
     pygame.draw.rect(layar, (220, 80, 80), player, border_radius=8)
+    pygame.draw.rect(layar, (90, 70, 160), obstacle, border_radius=6)
     pygame.display.flip()
 
 pygame.quit()
