@@ -13,7 +13,7 @@ tanah_y = 300
 obstacles = []
 kecepatan_obstacle = 320
 timer_spawn = 0
-interval_spawn = 0.45
+interval_spawn = random.uniform(1.1, 1.8)
 game_over = False
 font = pygame.font.Font(None, 48)
 
@@ -38,6 +38,8 @@ while jalan:
         if timer_spawn >= interval_spawn:
             timer_spawn = 0
             obstacles.append(pygame.Rect(820, 272, 36, 28))
+            interval_spawn = random.uniform(1.1, 1.8)
+        obstacles = [o for o in obstacles if o.right > 0]
         for obstacle in obstacles:
             obstacle.x -= kecepatan_obstacle * dt
             if player.colliderect(obstacle):
