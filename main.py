@@ -17,7 +17,8 @@ while jalan:
         if event.type == pygame.QUIT:
             jalan = False
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            kecepatan_y = -720
+            if player.bottom >= tanah_y:
+                kecepatan_y = -720
 
     kecepatan_y += gravitasi * dt
     player.y += kecepatan_y * dt
