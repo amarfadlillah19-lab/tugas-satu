@@ -1,4 +1,5 @@
 import pygame
+import random
 
 pygame.init()
 layar = pygame.display.set_mode((800, 400))
@@ -9,8 +10,12 @@ player = pygame.Rect(80, 244, 40, 56)
 kecepatan_y = 0
 gravitasi = 1800
 tanah_y = 300
-obstacle = pygame.Rect(820, 272, 36, 28)
+obstacles = []
 kecepatan_obstacle = 320
+timer_spawn = 0
+interval_spawn = 0.45
+game_over = False
+font = pygame.font.Font(None, 48)
 
 jalan = True
 while jalan:
@@ -28,14 +33,24 @@ while jalan:
         player.bottom = tanah_y
         kecepatan_y = 0
 
-    obstacle.x -= kecepatan_obstacle * dt
-    if obstacle.right < 0:
-        obstacle.x = 820
+    if not game_over:
+        timer_spawn += dt
+        if timer_spawn >= interval_spawn:
+            timer_spawn = 0
+            obstacles.append(pygame.Rect(820, 272, 36, 28))
+        for obstacle in obstacles:
+            obstacle.x -= kecepatan_obstacle * dt
+            if player.colliderect(obstacle):
+                game_over = True
 
     layar.fill((135, 206, 235))
     pygame.draw.rect(layar, (90, 160, 90), (0, tanah_y, 800, 100))
     pygame.draw.rect(layar, (220, 80, 80), player, border_radius=8)
-    pygame.draw.rect(layar, (90, 70, 160), obstacle, border_radius=6)
+    for obstacle in obstacles:
+        pygame.draw.rect(layar, (90, 70, 160), obstacle, border_radius=6)
+    if game_over:
+        teks = font.render("Game Over", True, (40, 40, 40))
+        layar.blit(teks, teks.get_rect(center=(400, 160)))
     pygame.display.flip()
 
 pygame.quit()
