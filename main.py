@@ -17,6 +17,7 @@ kecepatan_obstacle = 320
 timer_spawn = 0
 interval_spawn = random.uniform(1.1, 1.8)
 game_over = False
+mulai = False
 skor = 0
 
 font_besar = pygame.font.Font(None, 72)
@@ -197,6 +198,18 @@ def gambar_panel_skor(surface, nilai_skor):
     surface.blit(teks_skor, (26, 19))
 
 
+def gambar_layar_mulai(surface):
+    overlay = pygame.Surface((LEBAR, TINGGI), pygame.SRCALPHA)
+    overlay.fill((12, 16, 26, 120))
+    surface.blit(overlay, (0, 0))
+    teks_judul = font_besar.render("Runner", True, (255, 235, 120))
+    surface.blit(teks_judul, teks_judul.get_rect(center=(400, 145)))
+    teks = font.render("Tekan SPACE buat mulai", True, (255, 255, 255))
+    surface.blit(teks, teks.get_rect(center=(400, 205)))
+    teks2 = font_kecil.render("SPACE juga buat lompat menghindari siput", True, (210, 225, 245))
+    surface.blit(teks2, teks2.get_rect(center=(400, 248)))
+
+
 def gambar_game_over(surface, nilai_skor):
     overlay = pygame.Surface((LEBAR, TINGGI), pygame.SRCALPHA)
     overlay.fill((12, 16, 26, 165))
@@ -218,7 +231,9 @@ while jalan:
         if event.type == pygame.QUIT:
             jalan = False
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            if game_over:
+            if not mulai:
+                mulai = True
+            elif game_over:
                 obstacles.clear()
                 player.bottom = tanah_y
                 kecepatan_y = 0
@@ -231,7 +246,7 @@ while jalan:
     if player.bottom >= tanah_y:
         player.bottom = tanah_y
         kecepatan_y = 0
-    if not game_over:
+    if mulai and not game_over:
         skor += dt * 10
         waktu_lari += dt * 14
         offset_bukit_jauh += kecepatan_obstacle * 0.15 * dt
@@ -268,6 +283,8 @@ while jalan:
     for obstacle in obstacles:
         gambar_siput(layar, obstacle)
     gambar_panel_skor(layar, skor)
+    if not mulai:
+        gambar_layar_mulai(layar)
     if game_over:
         gambar_game_over(layar, skor)
     pygame.display.flip()
